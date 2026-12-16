@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>ListingTo3D</title>
+<meta name="claude:search" content="A small business site that turns a property's listing photos into an interactive 3D floor plan page for real estate agents and rental hosts. Pages: home, portfolio with a live sample, how it works, pricing and terms, accuracy promise and an order form. Calm paper-and-green look.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Mulish:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--w:#fff;--ink:#333;--mut:#6b7378;--line:#dfe5e8;--tl:#097aa2;--tl2:#0b6a8d;--pale:#e3f2f8;--yl:#ffc63b;--yl2:#e6ae25}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+*{box-sizing:border-box}body{margin:0;background:var(--w);color:var(--ink);font:17px/1.75 Mulish,system-ui,sans-serif}
+h1,h2,h3{font-family:Mulish,system-ui,sans-serif;font-weight:800;color:#111;line-height:1.2;margin:0 0 .6em}h1{font-size:clamp(34px,5.5vw,52px);letter-spacing:-.01em}h2{font-size:32px}h3{font-size:19px;font-weight:700}
+a{color:var(--tl)}.w{max-width:1000px;margin:auto;padding:0 24px}
+header{background:var(--tl);position:sticky;top:0;z-index:5}
+header .in{max-width:1000px;margin:auto;padding:14px 24px;display:flex;align-items:center;gap:22px;flex-wrap:wrap}
+.logo{font-weight:800;font-size:21px;text-decoration:none;color:#fff;margin-right:auto}
+nav a{margin-right:22px;text-decoration:none;color:#fff;opacity:.85;font-size:15px;font-weight:600}nav a.on,nav a:hover{opacity:1;border-bottom:2px solid #fff;padding-bottom:3px}
+.btn{display:inline-block;background:var(--yl);color:var(--ink);border:1px solid var(--yl2);border-radius:4px;padding:12px 24px;font:700 16px Mulish,sans-serif;text-decoration:none;cursor:pointer;line-height:1.3}
+.btn:hover{background:var(--yl2)}.btn.ghost{background:var(--w);color:var(--tl);border:1px solid var(--tl)}.btn.ghost:hover{background:var(--pale)}
+.hero{background:var(--pale);padding:84px 0 92px;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 600 80' preserveAspectRatio='none'%3E%3Cpath d='M0 80V50l30-22 30 22v30h40V38l35-26 35 26v42h50V46l28-20 28 20v34h60V30l40-24 40 24v50h70V52l32-24 32 24v28h60V40l36-22 36 22v40z' fill='%23cfe7f1'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:bottom;background-size:100% 70px}
+.hero p.lead{font-size:19px;max-width:600px;margin:0 0 36px}.eyebrow{font-weight:700;color:var(--tl);margin:0 0 14px;font-size:15px}
+section.v{display:none;padding:72px 0 88px}section.v.on{display:block}section[data-v=home]{padding:0}
+.band{padding:80px 0 96px}
+.card{background:var(--w);border:1px solid var(--line);border-radius:4px;padding:28px;margin:24px 0}
+.grid{display:grid;gap:24px;grid-template-columns:repeat(auto-fit,minmax(260px,1fr))}.grid .card{margin:0}
+.mut{color:var(--mut)}.tag{font-size:13px;font-weight:700;border:1px solid var(--line);border-radius:4px;padding:2px 10px;color:var(--mut);display:inline-block;line-height:1.6}.tag.est{color:#8a5a14;border-color:#e0b060}
+#view{height:min(60vh,520px);border-radius:4px;overflow:hidden;background:#cfe0ea;touch-action:none;cursor:grab;border:1px solid var(--line)}
+.bar{display:flex;flex-wrap:wrap;gap:10px;margin:18px 0}
+.chip{font:600 14px Mulish,sans-serif;border:1px solid var(--line);background:var(--w);color:var(--ink);border-radius:4px;padding:7px 14px;cursor:pointer}.chip:hover{border-color:var(--tl)}.chip[aria-pressed=true]{background:var(--tl);color:#fff;border-color:var(--tl)}
+.pair{display:grid;gap:24px;grid-template-columns:1fr 1fr;margin-top:12px}.ph img{width:100%;height:120px;object-fit:cover;border-radius:4px;display:block}.ph.has{border:0;padding:0;display:grid;gap:8px;grid-template-columns:repeat(auto-fit,minmax(120px,1fr))}.hero2{display:grid;gap:8px;grid-template-columns:1fr 1fr;margin-bottom:10px}.hero2:empty{display:none}.hero2 img{width:100%;height:150px;object-fit:cover;border-radius:4px}.ph{border:1px dashed var(--line);border-radius:4px;min-height:96px;display:flex;align-items:center;justify-content:center;text-align:center;font-size:13px;color:var(--mut);padding:12px}
+label{display:block;font-weight:700;margin:22px 0 6px;font-size:15px}input,textarea{width:100%;font:inherit;padding:12px 14px;border:1px solid var(--line);border-radius:4px;background:var(--w);color:var(--ink)}input:focus,textarea:focus{outline:2px solid var(--tl);border-color:var(--tl)}
+.chk{display:flex;gap:12px;align-items:flex-start;font-weight:400}.chk input{width:auto;margin-top:7px}
+ol.s{padding-left:22px}ol.s li{margin:20px 0}ul{padding-left:20px}li{margin:8px 0}
+footer{background:var(--tl);color:#fff;padding:40px 0;font-size:14px;opacity:1}footer .in{max-width:1000px;margin:auto;padding:0 24px;opacity:.9}
+@media(max-width:640px){header .in{gap:10px 14px;padding:12px 18px}nav{order:3;width:100%;overflow-x:auto;white-space:nowrap}nav a{margin-right:18px}.pair{grid-template-columns:1fr}.hero{padding:56px 0 76px}section.v{padding:48px 0 64px}.band{padding:56px 0 72px}}
+</style></head><body>
+<header><div class="in"><a class="logo" href="#home">ListingTo3D</a>
+<nav id="nav"><a href="#home">Home</a><a href="#portfolio">Portfolio</a><a href="#how">How it works</a><a href="#pricing">Pricing</a><a href="#accuracy">Accuracy</a></nav>
+<a class="btn" href="#order">Order</a></div></header>
+<main>
+<section class="v" data-v="home">
+<div class="hero"><div class="w"><p class="eyebrow">For listing agents and rental hosts</p>
+<h1>See the whole layout<br>before anyone visits.</h1>
+<p class="lead">An interactive floor plan built from the photos you already have. You check it against the property and approve it before anyone else sees it.</p>
+<a class="btn" href="#order">Order for $500</a> &nbsp; <a class="btn ghost" href="#portfolio">See a sample</a></div></div>
+<div class="band"><div class="w"><h2>Built to be checked</h2><p class="mut" style="max-width:560px;margin-bottom:40px">A misleading listing is your liability. Every page is designed so you can verify it.</p>
+<div class="grid">
+<div class="card"><h3>Checked, not guessed</h3><p class="mut">Every room is marked "from photos" or "estimated" so nothing invented looks measured.</p></div>
+<div class="card"><h3>You approve it</h3><p class="mut">Nothing goes public until you sign off that it matches the property.</p></div>
+<div class="card"><h3>Your name on it</h3><p class="mut">Your brand, your contact details and a QR code for flyers. Ours stays in the footer.</p></div></div></div></div>
+</section>
+
+<section class="v" data-v="portfolio"><div class="w">
+<h2>Portfolio</h2>
+<p class="mut">Drag to spin, scroll or pinch to zoom, tap a room or use the buttons.</p>
+<div class="card" style="padding:12px"><div class="bar" id="props" style="margin:0 0 10px"></div><div class="mut" style="font-size:14px;margin-bottom:8px" id="pcap"></div>
+<div id="hero" class="hero2"></div><div id="view"></div><div class="bar" id="times"></div><div class="bar" id="rooms"></div>
+<div class="pair"><div><h3 id="rn" style="margin:0"></h3><div id="rt"></div><p style="margin:8px 0 0"><span class="tag" id="rb"></span></p></div><div class="ph" id="rp"></div></div>
+<p class="mut" style="font-size:13px;margin:10px 0 0">Illustrative model built from listing photos. Not a survey. Dimensions approximate.</p></div>
+<div class="grid">
+<div class="card"><span class="tag">Draft</span><h3 style="margin-top:8px">Estes Park, CO</h3><p class="mut">Built from the owner's own photos. Room positions and sizes are estimates until it is checked against the house.</p><a href="#portfolio" onclick="ready&&build(0)">View it above</a></div>
+<div class="card"><span class="tag">Open</span><h3 style="margin-top:8px">Your property</h3><p class="mut">We list a property here only with the owner's or agent's written permission.</p><a href="#order">Order yours</a></div></div>
+</div></section>
+
+<section class="v" data-v="how"><div class="w">
+<h2>How it works</h2>
+<ol class="s"><li><b>Order and send photos.</b> A link to a folder of 15 to 30 photos you have the right to use, covering every room from two corners, plus the exterior.</li>
+<li><b>We draft the floor plan.</b> You get a labeled 2D plan first, with every guess marked. You correct it.</li>
+<li><b>We build the 3D page.</b> Room cards pair each room with its source photo. We compare the model to your photos room by room.</li>
+<li><b>You approve.</b> One round of corrections is included. The page stays private until you confirm it matches the property.</li>
+<li><b>Publish.</b> You get a link, an embed code and a QR code, within 72 hours of receiving usable photos.</li></ol>
+</div></section>
+
+<section class="v" data-v="pricing"><div class="w">
+<h2>Pricing and terms</h2>
+<div class="card"><h3>$500 per property</h3><p>Paid up front. Includes the floor plan, the 3D page, room cards, your branding, a QR code and one round of corrections.</p></div>
+<div class="card"><h3>Terms</h3><ul><li>Delivery within 72 hours of receiving usable photos.</li><li>Full refund if we miss that or if you reject the first version.</li><li>You confirm you have the right to use the photos. We do not publish a property without permission.</li><li>The page is an illustrative model, not a survey or appraisal.</li></ul></div>
+<div class="card"><h3>Founding agents</h3><p>The first few properties are free in exchange for permission to show the result in our portfolio. Ask when you order.</p></div>
+<p><a class="btn" href="#order">Order</a></p>
+</div></section>
+
+<section class="v" data-v="accuracy"><div class="w">
+<h2>Our accuracy promise</h2>
+<p>A misleading listing is your liability, so we build to avoid one.</p>
+<div class="grid">
+<div class="card"><h3>Labeled confidence</h3><p class="mut">Each room says whether it comes from photos or is estimated. Anything we could not see is marked.</p></div>
+<div class="card"><h3>Photo beside model</h3><p class="mut">Every room card sits next to its source photo so a reader can compare.</p></div>
+<div class="card"><h3>Your sign-off</h3><p class="mut">Private until you approve it. You decide what is shown.</p></div>
+<div class="card"><h3>A standard disclaimer</h3><p class="mut">"Illustrative model built from listing photos. Not a survey. Dimensions approximate." It is on every page.</p></div></div>
+<div class="card"><h3>What we don't claim</h3><p class="mut">We make no claim about MLS or brokerage rules. Those vary, so check yours before you publish. We don't use fake testimonials or logos.</p></div>
+</div></section>
+
+<section class="v" data-v="order"><div class="w">
+<h2>Order a property</h2>
+<p class="mut">Tell us about the property. We reply by email with a payment link and photo instructions.</p>
+<form class="card" id="f" name="order" method="POST" data-netlify="true" netlify-honeypot="bot">
+<input type="hidden" name="form-name" value="order"><p style="display:none"><label>Leave blank <input name="bot"></label></p>
+<label for="n">Your name</label><input id="n" name="name" required>
+<label for="b">Brokerage or business</label><input id="b" name="brokerage">
+<label for="e">Email</label><input id="e" name="email" type="email" required>
+<label for="a">Property address</label><input id="a" name="address" required>
+<label for="p">Link to photos (Drive, Dropbox or similar)</label><input id="p" name="photos" placeholder="Optional now, needed before we start">
+<label for="m">Notes</label><textarea id="m" name="notes" rows="3"></textarea>
+<label class="chk"><input type="checkbox" name="rights" required> I have the right to use these photos and the owner's permission to build this page.</label>
+<p><button class="btn" type="submit">Send order request</button></p><p id="st" class="mut" role="status"></p></form>
+<p class="mut" style="font-size:14px">Or email dekpep@gmail.com</p>
+</div></section>
+</main>
+<footer><div class="in">ListingTo3D builds illustrative models from photos. They are not surveys, appraisals or guarantees of condition. Sample cabin is fictional.</div></footer>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script type="application/json" id="property">[{"id":"estes","name":"Estes Park, CO","tagline":"Draft from owner photos","est":true,"hero":["exterior","view"],"rooms":[{"name":"Great room","x":0,"y":0,"w":20,"d":20,"floor":"#e3d3b5","note":"Vaulted ceiling with floating wood beams, a rust accent wall at one end, and double doors to the deck.","basis":"from photos","items":[[0.6,3,0.3,14,3.5,"#8a4636"],[0.9,5.5,1.6,9,1.3,"#9aa0a3"]],"photos":["great-room-1","great-room-2","great-room-3"]},{"name":"Kitchen","x":20,"y":0,"w":10,"d":12,"floor":"#e3d3b5","note":"Navy island with a white top and an oven, a tall fridge, and a sliding door to the deck.","basis":"from photos","items":[[2.5,4,6,3,3,"#1f3a5f"],[0.6,0.5,3,2.5,5.5,"#4a4a4a"],[0.6,9,9,2.4,3,"#1f3a5f"]],"photos":["kitchen-deck","kitchen-stairs"]},{"name":"Stairs up","x":20,"y":12,"w":10,"d":8,"floor":"#c9b79a","note":"Open staircase with floating wood treads. The upper level is not in the photos, so it is not modeled.","basis":"estimated","items":[[1.0,0.8,1.15,3,0.5,"#8a623f"],[2.15,0.8,1.15,3,1.0,"#8a623f"],[3.3,0.8,1.15,3,1.5,"#8a623f"],[4.449999999999999,0.8,1.15,3,2.0,"#8a623f"],[5.6,0.8,1.15,3,2.5,"#8a623f"],[6.75,0.8,1.15,3,3.0,"#8a623f"],[7.8999999999999995,0.8,1.15,3,3.5,"#8a623f"]],"photos":["kitchen-stairs"]},{"name":"Bedroom 1","x":0,"y":20,"w":11,"d":13,"floor":"#d6c3a2","note":"Teal accent wall, light floors and a doorway to an en suite with a tiled shower.","basis":"from photos","items":[[0.4,0.4,0.3,12.2,3.5,"#1f8c8a"]],"photos":["bedroom-1"]},{"name":"Bath","x":11,"y":20,"w":5,"d":8,"floor":"#b9a98c","note":"Tiled shower seen through the bedroom doorway. Size and fixtures are a guess.","basis":"estimated","items":[[0.6,0.6,2.6,5,1,"#8c6a4c"]],"photos":[]},{"name":"Hall","x":11,"y":28,"w":5,"d":5,"floor":"#d6c3a2","note":"Connects the bedrooms to the great room. A guess.","basis":"estimated","items":[],"photos":[]},{"name":"Bedroom 2","x":16,"y":20,"w":14,"d":13,"floor":"#d6c3a2","note":"Teal accent wall, two closets, a window on the side wall and a ceiling fan.","basis":"from photos","items":[[0.4,0.4,0.3,12.2,3.5,"#1f8c8a"]],"photos":["bedroom-2","bedroom-3"]}]},{"name":"Sample cabin","tagline":"A fictional 3-bed mountain cabin.","rooms":[{"name":"Great room","x":0,"y":0,"w":20,"d":18,"floor":"#b98a5a","note":"Open living and dining with a wood stove on the view side.","basis":"from photos","items":[[2,2,8,3,2.5,"#4d6a7a"],[4,7,4,3,1.3,"#6b4a32"],[13,9,5,4,2.5,"#8a623f"],[17,1,2,2,3.5,"#222222"]]},{"name":"Kitchen","x":20,"y":0,"w":12,"d":12,"floor":"#c9c2b4","note":"U-shaped counters and a pantry wall.","basis":"from photos","items":[[1,1,10,2,3,"#e8e4da"],[9,3,2,7,3,"#e8e4da"],[3,6,4,2.5,3,"#5d6b57"]]},{"name":"Bath","x":20,"y":12,"w":12,"d":6,"floor":"#9fb3b8","note":"Three-quarter bath off the main hall.","basis":"estimated","items":[[1,1,4,3,1,"#ffffff"],[8,1,3,2,3,"#d8d4cc"]]},{"name":"Primary bedroom","x":0,"y":18,"w":14,"d":14,"floor":"#a9855f","note":"King bed with a morning-light window.","basis":"from photos","items":[[3.5,5,7,7,2,"#d9d2c5"],[3.5,11.5,7,0.8,3.5,"#5a3d28"]]},{"name":"Bedroom 2","x":14,"y":18,"w":9,"d":14,"floor":"#a9855f","note":"Queen bed and a closet.","basis":"estimated","items":[[2,5,5,7,2,"#8fa58a"]]},{"name":"Bunk room","x":23,"y":18,"w":9,"d":14,"floor":"#a9855f","note":"Two bunks for kids or extra guests.","basis":"from photos","items":[[0.6,5,3,7,4.5,"#b4664a"],[5.4,5,3,7,4.5,"#b4664a"]]}],"id":"sample"}]</script>
+<script>
+const $=id=>document.getElementById(id),views=[...document.querySelectorAll('section.v')];let ready=false;
+function route(){const h=(location.hash||'#home').slice(1),id=views.some(v=>v.dataset.v===h)?h:'home';views.forEach(v=>v.classList.toggle('on',v.dataset.v===id));
+ document.querySelectorAll('#nav a').forEach(a=>a.classList.toggle('on',a.getAttribute('href')==='#'+id));scrollTo(0,0);
+ if(id==='portfolio'){if(!ready)init();setTimeout(draw,30)}}
+addEventListener('hashchange',route);
+$('f').addEventListener('submit',async e=>{e.preventDefault();const st=$('st');st.textContent='Sending...';
+ try{const r=await fetch('/',{method:'POST',headers:{'Content-Type':'application/x-www-form-urlencoded'},body:new URLSearchParams(new FormData($('f'))).toString()});if(!r.ok)throw 0;st.textContent='Received. We will email you within one business day.';$('f').reset()}
+ catch(_){st.textContent='The form is not live in this preview. Please email dekpep@gmail.com instead.'}});
+let R,S,C,G,sun,hemi,W,D,floors=[],P,PR,V,th=.6,ph=.85,zoom=1;
+const TIMES={Morning:['#d9e6ef','#ffe3bd',.6,.7,[40,30,10]],Noon:['#cfe0ea','#ffffff',.7,.7,[10,60,10]],Evening:['#e8b896','#ff9a55',.45,.8,[-45,20,15]],Night:['#111a2e','#7f9bd6',.25,.3,[-20,40,-20]]};
+function press(id,n){[...$(id).children].forEach(b=>b.setAttribute('aria-pressed',b.textContent===n))}
+function chip(id,n,fn){const b=document.createElement('button');b.className='chip';b.textContent=n;b.onclick=fn;$(id).appendChild(b)}
+function box(x,y,z,w,h,d,c){const m=new THREE.Mesh(new THREE.BoxGeometry(w,h,d),new THREE.MeshStandardMaterial({color:c,roughness:.85}));m.position.set(x+w/2,y+h/2,z+d/2);m.castShadow=m.receiveShadow=true;G.add(m);return m}
+function init(){ready=true;PR=JSON.parse($('property').textContent);V=$('view');
+ try{R=new THREE.WebGLRenderer({antialias:true})}catch(_){V.innerHTML='<p style="padding:20px">3D needs WebGL, which this browser has turned off.</p>';return}
+ R.setPixelRatio(Math.min(devicePixelRatio,2));R.shadowMap.enabled=true;V.appendChild(R.domElement);
+ S=new THREE.Scene();C=new THREE.PerspectiveCamera(40,1,1,800);G=new THREE.Group();S.add(G);
+ hemi=new THREE.HemisphereLight(0xffffff,0x665544,.7);sun=new THREE.DirectionalLight(0xffffff,.7);sun.castShadow=true;
+ Object.assign(sun.shadow.camera,{left:-40,right:40,top:40,bottom:-40});sun.shadow.mapSize.set(2048,2048);sun.shadow.bias=-.001;S.add(hemi,sun);
+ Object.keys(TIMES).forEach(n=>chip('times',n,()=>setTime(n))); const pts=new Map();let moved=0,pinch=0;const cl=(v,a,b)=>Math.min(b,Math.max(a,v));
+ V.onpointerdown=e=>{V.setPointerCapture(e.pointerId);pts.set(e.pointerId,[e.clientX,e.clientY]);if(pts.size===1)moved=0;pinch=0};
+ V.onpointermove=e=>{const o=pts.get(e.pointerId);if(!o)return;const dx=e.clientX-o[0],dy=e.clientY-o[1];pts.set(e.pointerId,[e.clientX,e.clientY]);moved+=Math.abs(dx)+Math.abs(dy);
+  if(pts.size===2){const[a,b]=[...pts.values()],n=Math.hypot(a[0]-b[0],a[1]-b[1]);if(pinch)zoom=cl(zoom*pinch/n,.4,2);pinch=n;moved=99}else{th-=dx*.008;ph=cl(ph-dy*.006,.15,1.35)}draw()};
+ V.onpointerup=e=>{pts.delete(e.pointerId);if(moved<6){const b=V.getBoundingClientRect(),ray=new THREE.Raycaster();ray.setFromCamera({x:(e.clientX-b.left)/b.width*2-1,y:-(e.clientY-b.top)/b.height*2+1},C);const hit=ray.intersectObjects(floors)[0];if(hit)pick(hit.object.userData.i)}};
+ V.onpointercancel=e=>pts.delete(e.pointerId);
+ V.addEventListener('wheel',e=>{e.preventDefault();zoom=cl(zoom*(1+Math.sign(e.deltaY)*.08),.4,2);draw()},{passive:false});
+ addEventListener('resize',draw);PR.forEach((p,i)=>chip('props',p.name,()=>build(i)));setTime('Noon');build(0)}
+function build(n){P=PR[n];while(G.children.length)G.remove(G.children[0]);floors=[];$('rooms').innerHTML='';press('props',P.name);
+ $('pcap').innerHTML=P.est?'<b>Estes Park, CO</b> · draft built from the owner\'s photos. Layout and sizes are estimated.':'<b>Sample cabin</b> · fictional, built to show the format, not a real property';
+ $('hero').innerHTML=(P.hero||[]).map(h=>'<img src="photos/estes/'+h+'.jpg" alt="'+h+'" loading="lazy">').join('');
+ W=Math.max(...P.rooms.map(r=>r.x+r.w));D=Math.max(...P.rooms.map(r=>r.y+r.d));G.position.set(-W/2,0,-D/2);
+ P.rooms.forEach((r,i)=>{const f=box(r.x,-.5,r.y,r.w,.5,r.d,r.floor);f.userData.i=i;floors.push(f);
+  const t=.35,H=3.5,gap=3.2,sd=(r.w-gap)/2,dd=(r.d-gap)/2;
+  [[r.x,r.y],[r.x,r.y+r.d-t]].forEach(([x,z])=>{box(x,0,z,sd,H,t,'#f7f4ee');box(x+sd+gap,0,z,sd,H,t,'#f7f4ee')});
+  [[r.x,r.y],[r.x+r.w-t,r.y]].forEach(([x,z])=>{box(x,0,z,t,H,dd,'#f7f4ee');box(x,0,z+dd+gap,t,H,dd,'#f7f4ee')});
+  r.items.forEach(([x,y,w,d,h,c])=>box(r.x+x,0,r.y+y,w,h,d,c));chip('rooms',r.name,()=>pick(i))});
+ pick(0)}
+function setTime(n){const[bg,c,h,s,p]=TIMES[n];S.background=new THREE.Color(bg);sun.color.set(c);hemi.intensity=h;sun.intensity=s;sun.position.set(...p);press('times',n);draw()}
+function pick(i){const r=P.rooms[i];$('rn').textContent=r.name;$('rt').textContent=r.note+' About '+r.w+' × '+r.d+' ft'+(P.est?' (estimated).':'.');
+ const rp=$('rp'),ph=r.photos||[];rp.className='ph'+(ph.length?' has':'');rp.innerHTML=ph.length?ph.map(h=>'<img src="photos/estes/'+h+'.jpg" alt="'+r.name+' photo" loading="lazy">').join(''):'No photo of this room yet';
+ const b=$('rb');b.textContent=r.basis==='estimated'?'Estimated, not clearly visible in photos':'From photos';b.className='tag'+(r.basis==='estimated'?' est':'');
+ floors.forEach((f,j)=>f.material.emissive.set(j===i?'#553311':'#000000'));press('rooms',r.name);draw()}
+function draw(){if(!R||!V.clientWidth)return;const w=V.clientWidth,h=V.clientHeight;R.setSize(w,h);C.aspect=w/h;C.updateProjectionMatrix();
+ const d=Math.max(W,D)*2*zoom*Math.max(1,1.1/C.aspect);C.position.set(d*Math.sin(th)*Math.sin(ph),d*Math.cos(ph),d*Math.cos(th)*Math.sin(ph));C.lookAt(0,0,0);R.render(S,C)}
+route();
+</script></body></html>
